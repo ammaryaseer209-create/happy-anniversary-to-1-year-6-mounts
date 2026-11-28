@@ -1,0 +1,290 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Anniversary 🤍</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #f8dce5, #fff5f7, #f5c6d6);
+    font-family: Georgia, serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+    color: #794253;
+    overflow-x: hidden;
+}
+
+.container {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 520px;
+    padding: 40px 25px;
+    text-align: center;
+    background: rgba(255,255,255,.82);
+    border: 1px solid white;
+    border-radius: 25px;
+    box-shadow: 0 15px 45px #bd718b35;
+}
+
+.heart {
+    font-size: 55px;
+    animation: beat 1.5s infinite;
+}
+
+h1 {
+    color: #bd607e;
+    font-size: 34px;
+    margin: 15px 0;
+}
+
+.number {
+    color: #c45d7d;
+    font-size: 26px;
+    font-weight: bold;
+    margin: 18px 0;
+}
+
+.subtitle {
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.divider {
+    width: 70px;
+    height: 2px;
+    background: #d78ba0;
+    margin: 22px auto;
+}
+
+.message {
+    font-size: 15px;
+    line-height: 1.9;
+    margin-bottom: 25px;
+}
+
+button {
+    background: #c66b86;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    padding: 14px 25px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+button:hover {
+    background: #a94f6c;
+    transform: scale(1.05);
+}
+
+.letter {
+    display: none;
+    text-align: left;
+    background: #fff5f8;
+    padding: 23px;
+    margin-top: 25px;
+    border-radius: 18px;
+    line-height: 2;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    animation: appear .7s;
+}
+
+.letter.show {
+    display: block;
+}
+
+.letter h2 {
+    text-align: center;
+    color: #bd607e;
+    font-family: Georgia, serif;
+    margin-bottom: 18px;
+}
+
+.signature {
+    text-align: center;
+    margin-top: 20px;
+    color: #bd607e;
+    font-family: Georgia, serif;
+    font-style: italic;
+}
+
+.floating {
+    position: fixed;
+    bottom: -30px;
+    pointer-events: none;
+    animation: floatUp 7s linear forwards;
+    z-index: 1;
+}
+
+@keyframes beat {
+    50% { transform: scale(1.2); }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@media(max-width:480px) {
+    h1 { font-size: 28px; }
+    .container { padding: 35px 20px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="heart">🤍</div>
+
+    <h1>Happy Anniversary</h1>
+
+    <div class="number">
+        1 Tahun 6 Bulan
+    </div>
+
+    <p class="subtitle">
+        untuk kamuuu, seseorang yang selalu punya
+        tempat spesial di hati akuuu 🤍
+    </p>
+
+    <div class="divider"></div>
+
+    <p class="message">
+        enam bulan lagi sudah kita lewati,
+        dan akuuu masii orang yang sama,
+        yang selalu bersyukur karna punya kamuuu.
+        semoga kita selalu bersama yaaa sayanggg.
+    </p>
+
+    <button onclick="openLetter()">
+        buka surat dari akuuu 💌
+    </button>
+
+    <div class="letter" id="letter">
+
+        <h2>untuk sayangggkuu 🤍</h2>
+
+        haiii cintakuuu,
+
+        happy anniversary kita yang ke 1 tahun
+        6 bulan yaaa sayanggg,
+
+        gaa kerasa bangett kita udaa selama iniii,
+        udaa banyak cerita yang kita lewatin,
+        banyak kenangan yang kita buat,
+        dan banyak hal yang bikin akuuu semakin
+        bersyukur karna bisa sama kamuuu.
+
+        <br><br>
+
+        terimakasiii yaaa udah hadir di kehidupan
+        akuuu, terimakasiii udah bertahan,
+        udah sabar menghadapi akuuu,
+        dan udah selalu berusaha buat hubungan kita.
+
+        <br><br>
+
+        maaf kalau akuuu masii sering salah,
+        masii kurang peka, atau belum bisa
+        memahami kamuuu sepenuhnya,
+        akuuu masii mau belajar dan memperbaiki
+        semuanya bareng-bareng sama kamuuu.
+
+        <br><br>
+
+        akuuu mau kita terus sama-sama,
+        mau lebih banyak ketawa bareng,
+        lebih banyak cerita,
+        lebih banyak kenangan,
+        dan lebih banyak anniversary berikutnya.
+
+        <br><br>
+
+        jangan bosen sama akuuu yaaa,
+        karna akuuu masii mau jadi orang
+        yang nemenin kamuuu dalam banyak
+        cerita kehidupan nantinya.
+
+        <br><br>
+
+        i love you so muchhh,
+        more than you know sayanggg 🤍
+
+        <div class="signature">
+            forever yours,<br>
+            seseorang yang selalu sayang kamuuu 🤍
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+function openLetter() {
+    const letter = document.getElementById("letter");
+    letter.classList.toggle("show");
+
+    if (letter.classList.contains("show")) {
+        letter.scrollIntoView({
+            behavior: "smooth",
+            block: "nearest"
+        });
+    }
+}
+
+function createHeart() {
+    const heart = document.createElement("div");
+
+    heart.className = "floating";
+
+    const hearts = ["🤍", "🤍", "♡", "🤍"];
+
+    heart.innerHTML =
+        hearts[Math.floor(Math.random() * hearts.length)];
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize =
+        (15 + Math.random() * 20) + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 7000);
+}
+
+setInterval(createHeart, 500);
+
+</script>
+
+</body>
+  </html>
+  
