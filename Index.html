@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mini Human Character</title>
+<style>
+body{margin:0;overflow:hidden;background:#87CEEB;}
+#gameArea{position:relative;width:100vw;height:100vh;}
+.ground{position:absolute;bottom:0;width:100%;height:80px;background:#654321;}
+#hud{position:absolute;top:10px;left:50%;transform:translateX(-50%);color:#fff;font-size:24px;}
+
+#mario{
+  position:absolute;
+  bottom:80px;
+  left:50px;
+  width:40px;
+  height:80px;
+}
+
+#head{
+  width:40px;
+  height:20px;
+  background:#ffe0bd;
+  border-radius:50%;
+  position:absolute;
+  top:0;
+}
+
+#body{
+  width:20px;
+  height:40px;
+  background:#ff0000;
+  position:absolute;
+  top:20px;
+  left:10px;
+}
+
+.arm{
+  width:6px;
+  height:30px;
+  background:#ffcc99;
+  position:absolute;
+  top:20px;
+}
+
+#arm-left{left:-6px;}
+#arm-right{left:40px;}
+
+.leg{
+  width:8px;
+  height:30px;
+  background:#0000ff;
+  position:absolute;
+  top:60px;
+}
+
+#leg-left{left:5px;}
+#leg-right{left:27px;}
+
+/* animasi jalan */
+.walking #arm-left, .walking #arm-right{
+  animation: armMove 0.4s alternate infinite;
+}
+
+.walking #leg-left, .walking #leg-right{
+  animation: legMove 0.4s alternate infinite;
+}
+
+@keyframes armMove{
+  from{transform: rotate(0deg);}
+  to{transform: rotate(30deg);}
+}
+
+@keyframes legMove{
+  from{transform: rotate(0deg);}
+  to{transform: rotate(30deg);}
+}
+
+/* Tombol sentuh */
+.btn{position:absolute;bottom:20px;width:60px;height:60px;background:#ccc;opacity:0.5;border-radius:50%;text-align:center;line-height:60px;font-size:30px;user-select:none;}
+#leftBtn{left:20px;}#rightBtn{left:100px;}#jumpBtn{right:20px;}
+</style>
+</head>
+<body>
+<div id="gameArea">
+  <div class="ground"></div>
+  <div id="mario">
+    <div id="head"></div>
+    <div id="body"></div>
+    <div id="arm-left" class="arm"></div>
+    <div id="arm-right" class="arm"></div>
+    <div id="leg-left" class="leg"></div>
+    <div id="leg-right" class="leg"></div>
+  </div>
+  <div id="hud">Point: 0</div>
+  <div class="btn" id="leftBtn">◀</div>
+  <div class="btn" id="rightBtn">▶</div>
+  <div class="btn" id="jumpBtn">▲</div>
+</div>
+
+<script>
+const mario=document.getElementById('mario');
+let posX=50,posY=80,velocityY=0,gravity=2,jumpPower=25,groundHeight=80;
+let moveLeft=false,moveRight=false,jump=false;
+
+function touchEvent(el,key,state){
+  el.addEventListener('touchstart',e=>{e.preventDefault();window[key]=state;});
+  el.addEventListener('touchend',e=>{e.preventDefault();window[key]=!state;});
+}
+touchEvent(document.getElementById('leftBtn'),'moveLeft',true);
+touchEvent(document.getElementById('rightBtn'),'moveRight',true);
+touchEvent(document.getElementById('jumpBtn'),'jump',true);
+
+// keyboard
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowLeft') moveLeft=true;
+  if(e.key==='ArrowRight') moveRight=true;
+  if(e.key==='ArrowUp') jump=true;
+});
+document.addEventListener('keyup',e=>{
+  if(e.key==='ArrowLeft') moveLeft=false;
+  if(e.key==='ArrowRight') moveRight=false;
+  if(e.key==='ArrowUp') jump=false;
+});
+
+function gameLoop(){
+  // gerak horizontal
+  if(moveLeft) posX-=5;
+  if(moveRight) posX+=5;
+
+  // tambahkan class walking jika bergerak
+  if(moveLeft||moveRight) mario.classList.add('walking');
+  else mario.classList.remove('walking');
+
+  // gravitasi & lompat
+  if(posY>groundHeight){velocityY-=gravity;posY+=velocityY;}
+  else{posY=groundHeight;velocityY=0;if(jump){velocityY=jumpPower;posY+=velocityY;}}
+
+  mario.style.left=posX+'px';
+  mario.style.bottom=posY+'px';
+  requestAnimationFrame(gameLoop);
+}
+
+gameLoop();
+</script>
+</body>
+</html>
